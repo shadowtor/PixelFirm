@@ -13,7 +13,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter web build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30.9-alpine
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf

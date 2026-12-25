@@ -7,7 +7,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --prod
 
 RUN chown -R node:node /app
 USER node
@@ -15,8 +15,7 @@ USER node
 EXPOSE 3000
 
 # Third CEO_DEV_AUTH_BYPASS guard: env.ts refuses to boot with the bypass on
-# when NODE_ENV is production. Set after install so devDependencies (tsx, used
-# by the start script) are still installed.
+# when NODE_ENV is production.
 ENV NODE_ENV=production
 
 CMD ["pnpm", "--filter", "api", "start"]
