@@ -1,7 +1,7 @@
 FROM node:22-alpine
 
 RUN apk add --no-cache wget
-RUN corepack enable && corepack prepare pnpm@12.4.2 --activate
+RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
 
 WORKDIR /app
 

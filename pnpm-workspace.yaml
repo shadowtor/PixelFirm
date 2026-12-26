@@ -3,3 +3,6 @@ packages:
   - "apps/*"
 allowBuilds:
   esbuild: true
+overrides:
+  # drizzle-kit still ships the abandoned esbuild-kit, which pins a vulnerable esbuild. Drop once drizzle-kit does.
+  "@esbuild-kit/core-utils>esbuild": ^0.25.4

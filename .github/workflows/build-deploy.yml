@@ -57,7 +57,7 @@ jobs:
       context: .
       dockerfile: apps/api/Dockerfile
       environment: ${{ github.ref_name == 'main' && 'production' || 'test' }}
-      coolify-app-uuid: ${{ github.ref_name == 'main' && vars.COOLIFY_UUID_MAIN_API || vars.COOLIFY_UUID_TEST_API }}
+      coolify-app-uuid: ${{ vars[github.ref_name == 'main' && 'COOLIFY_UUID_MAIN_API' || 'COOLIFY_UUID_TEST_API'] }}
       sha: ${{ inputs.sha }}
     secrets: inherit
 
@@ -73,6 +73,6 @@ jobs:
       context: .
       dockerfile: apps/web/Dockerfile
       environment: ${{ github.ref_name == 'main' && 'production' || 'test' }}
-      coolify-app-uuid: ${{ github.ref_name == 'main' && vars.COOLIFY_UUID_MAIN_WEB || vars.COOLIFY_UUID_TEST_WEB }}
+      coolify-app-uuid: ${{ vars[github.ref_name == 'main' && 'COOLIFY_UUID_MAIN_WEB' || 'COOLIFY_UUID_TEST_WEB'] }}
       sha: ${{ inputs.sha }}
     secrets: inherit

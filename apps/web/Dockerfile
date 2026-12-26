@@ -4,7 +4,7 @@
 # browser token must never be passed in (Phase 7 owns the stream route).
 FROM node:22-alpine AS build
 
-RUN corepack enable && corepack prepare pnpm@12.4.2 --activate
+RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
 
 WORKDIR /app
 
