@@ -16,7 +16,7 @@
     "@fastify/websocket": "^11.3.0",
     "drizzle-orm": "^0.45.2",
     "event-schema": "workspace:*",
-    "fastify": "^5.12.5",
+    "fastify": "^5.12.6",
     "pg": "^8.23.0",
     "zod": "^4.6.5"
   },
