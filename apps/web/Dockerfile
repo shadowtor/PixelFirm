@@ -14,6 +14,8 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm --filter web build
 
 FROM nginx:1.30.9-alpine
+# Base images lag behind on security fixes. shortcut: a cached layer keeps old packages, change this line to force a refresh.
+RUN apk upgrade --no-cache
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
